@@ -1,0 +1,9 @@
+.git
+.github
+coletor
+deploy
+docs
+exemplos
+tests
+**/__pycache__
+*.md

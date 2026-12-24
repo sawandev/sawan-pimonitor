@@ -1,0 +1,4 @@
+[
+  {"nome": "Arquivos", "icone": "nuvem", "container": "arquivos", "porta": 8080, "caminho": "/"},
+  {"nome": "Meu site", "icone": "site", "container": "site", "url": "https://example.com/"}
+]

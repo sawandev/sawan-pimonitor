@@ -1,0 +1,17 @@
+{
+  "idioma": "pt-BR", "lendo": "Lendo o servidor", "sem_js": "Este painel precisa de JavaScript para mostrar as leituras.",
+  "trocar_tema": "Trocar entre claro e escuro", "servicos": "Meus serviços", "recursos": "Recursos agora", "fechar": "Fechar",
+  "ligado_ha": "Ligado sem reiniciar há", "avisos": "Avisos", "rede": "Rede agora", "recebendo": "Recebendo", "enviando": "Enviando",
+  "luz_calor": "Calor", "luz_energia": "Energia", "luz_memoria": "Memória", "luz_disco": "Disco", "luz_containers": "Containers",
+  "consumo_cada": "CPU e memória de cada um", "cpu": "CPU", "memoria": "Memória", "disco": "Armazenamento", "temperatura": "Temperatura",
+  "nucleos_um": "1 núcleo", "nucleos": "{n} núcleos", "usado_de": "{a} de {b}", "livres": "{x} livres", "sem_leitura": "Sem leitura",
+  "sem_cooler": "Sem leitura do cooler", "cooler_parado": "Cooler parado", "cooler": "Cooler a {n} RPM", "ver_detalhes": "Ver detalhes",
+  "dia": "dia", "dias": "dias", "h": "h", "min": "min", "tempo_falado": "{d} dias, {h} horas e {m} minutos", "desde": "Desde {data}, {hora}",
+  "tudo_ok": "Tudo em ordem", "sem_problema": "Sem problema", "mais_um": "{x} e mais 1 aviso", "mais": "{x} e mais {n} avisos",
+  "aviso_quente": "Quente demais: o servidor pode ficar mais lento para se proteger", "aviso_morno": "Temperatura alta", "aviso_ja_quente": "Já esquentou demais desde que foi ligado",
+  "aviso_cooler": "Cooler parado com o servidor quente", "aviso_energia": "Energia fraca agora: confira a fonte e o cabo", "aviso_ja_energia": "Já faltou energia desde que foi ligado: confira a fonte e o cabo",
+  "aviso_memoria": "Memória quase cheia", "aviso_disco": "Armazenamento quase cheio: {alvo}", "aviso_docker": "O Docker não está respondendo", "aviso_reiniciando": "{alvo} está reiniciando sem parar", "aviso_com_erro": "{alvo} está ligado, mas com erro",
+  "reiniciando": "Reiniciando", "com_erro": "Com erro", "pausado": "Pausado", "parado": "Parado", "containers": "Containers", "rodando_um": "1 container rodando", "rodando": "{n} containers rodando", "parados_um": "1 parado", "parados": "{n} parados",
+  "ultima_hora": "Última hora", "minima": "Mínima", "media": "Média", "maxima": "Máxima", "nucleo": "Núcleo {n}", "sistema": "Sistema", "tabela": "Ver em tabela, média a cada 10 minutos", "grafico_de": "{x} na última hora", "sem_grafico": "O gráfico aparece depois dos primeiros 20 segundos de leitura.",
+  "parada": "Leitura parada: os números na tela são antigos", "esperando": "Esperando a primeira leitura", "sem_resposta": "Sem resposta do servidor. Tentando de novo"
+}

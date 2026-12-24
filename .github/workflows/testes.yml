@@ -1,0 +1,29 @@
+name: Testes
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt pytest==8.4.1
+      - run: python -m pytest -q tests
+      - run: shellcheck deploy/*.sh
+      - name: Instala, confere e remove em uma máquina limpa
+        run: |
+          bash deploy/instalar.sh
+          porta="$(sed -n 's/^PORTA=//p' ~/pimonitor/config/config.env)"
+          cp exemplos/servicos.json ~/pimonitor/config/servicos.json
+          curl -fsS "http://127.0.0.1:$porta/" | grep -q 'example.com'
+          curl -fsS "http://127.0.0.1:$porta/api/estado" | python3 -c 'import json,sys; e=json.load(sys.stdin); assert not e["atrasado"] and e["memoria"]["total"] and any(c["nome"]=="pimonitor-web" and c["memoria"] for c in e["containers"]), e'
+          bash deploy/instalar.sh
+          grep -q example.com ~/pimonitor/config/servicos.json
+          bash deploy/remover.sh
+          test ! -e ~/pimonitor

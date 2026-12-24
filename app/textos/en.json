@@ -1,0 +1,17 @@
+{
+  "idioma": "en", "lendo": "Reading the server", "sem_js": "This dashboard needs JavaScript to show the readings.",
+  "trocar_tema": "Switch between light and dark", "servicos": "My services", "recursos": "Resources now", "fechar": "Close",
+  "ligado_ha": "Up without a restart for", "avisos": "Warnings", "rede": "Network now", "recebendo": "Receiving", "enviando": "Sending",
+  "luz_calor": "Heat", "luz_energia": "Power", "luz_memoria": "Memory", "luz_disco": "Disk", "luz_containers": "Containers",
+  "consumo_cada": "CPU and memory of each one", "cpu": "CPU", "memoria": "Memory", "disco": "Storage", "temperatura": "Temperature",
+  "nucleos_um": "1 core", "nucleos": "{n} cores", "usado_de": "{a} of {b}", "livres": "{x} free", "sem_leitura": "No reading",
+  "sem_cooler": "No fan reading", "cooler_parado": "Fan stopped", "cooler": "Fan at {n} RPM", "ver_detalhes": "See details",
+  "dia": "day", "dias": "days", "h": "h", "min": "min", "tempo_falado": "{d} days, {h} hours and {m} minutes", "desde": "Since {data}, {hora}",
+  "tudo_ok": "All good", "sem_problema": "No problem", "mais_um": "{x} and 1 more warning", "mais": "{x} and {n} more warnings",
+  "aviso_quente": "Too hot: the server may slow down to protect itself", "aviso_morno": "High temperature", "aviso_ja_quente": "It has overheated since it was turned on",
+  "aviso_cooler": "Fan stopped while the server is hot", "aviso_energia": "Low power now: check the power supply and cable", "aviso_ja_energia": "Power has dropped since it was turned on: check the power supply and cable",
+  "aviso_memoria": "Memory almost full", "aviso_disco": "Storage almost full: {alvo}", "aviso_docker": "Docker is not responding", "aviso_reiniciando": "{alvo} keeps restarting", "aviso_com_erro": "{alvo} is running, but unhealthy",
+  "reiniciando": "Restarting", "com_erro": "Unhealthy", "pausado": "Paused", "parado": "Stopped", "containers": "Containers", "rodando_um": "1 container running", "rodando": "{n} containers running", "parados_um": "1 stopped", "parados": "{n} stopped",
+  "ultima_hora": "Last hour", "minima": "Lowest", "media": "Average", "maxima": "Highest", "nucleo": "Core {n}", "sistema": "System", "tabela": "See as a table, 10-minute averages", "grafico_de": "{x} in the last hour", "sem_grafico": "The chart appears after the first 20 seconds of readings.",
+  "parada": "Readings stopped: the numbers on screen are old", "esperando": "Waiting for the first reading", "sem_resposta": "No response from the server. Trying again"
+}
