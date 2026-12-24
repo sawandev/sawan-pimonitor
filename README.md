@@ -73,6 +73,7 @@ Fica em `~/pimonitor/config/config.env`. Depois de mudar, rode o instalador de n
 |---|---|---|
 | `PORTA` | primeira livre a partir de 8096 | Porta do painel |
 | `ESCUTAR` | `0.0.0.0` | `0.0.0.0` abre para a rede; `127.0.0.1` só para o próprio servidor |
+| `HOSTS` | vazio | Domínios próprios usados para abrir o painel, separados por vírgula. IP, `.local`, `.lan`, `.home`, `.internal` e `.ts.net` já funcionam |
 | `NOME` | nome do servidor | Título no topo |
 | `IDIOMA` | o do navegador | `pt` ou `en` |
 | `TEMP_ATENCAO` e `TEMP_GRAVE` | `70` e `80` | Limites em °C, pensados para o Raspberry Pi 5. Em PC, consulte o limite do seu processador |
@@ -80,6 +81,10 @@ Fica em `~/pimonitor/config/config.env`. Depois de mudar, rode o instalador de n
 ## Segurança
 
 **O painel não tem login.** Quem alcança a porta vê os números, os nomes dos containers e os seus botões, mas não consegue alterar nada. Use na rede de casa ou por uma VPN. **Não abra para a internet** sem um proxy com autenticação na frente.
+
+**Firewall:** portas abertas pelo Docker costumam passar por cima do `ufw`. Em um servidor com IP público, use `ESCUTAR=127.0.0.1` ou o IP da VPN.
+
+**Visita por outro site:** o painel só responde a IP, nome de rede local ou domínio listado em `HOSTS`. Assim, um site malicioso aberto por alguém da rede não consegue ler as informações.
 
 Como ele é montado:
 
@@ -94,6 +99,7 @@ Achou uma falha de segurança? Use **Security > Report a vulnerability** neste r
 |---|---|
 | "Leitura parada" | `journalctl -u pimonitor-coletor -n 50` |
 | A página não abre | `docker logs --tail 50 pimonitor-web` |
+| `endereco_nao_permitido` | Você abriu por um domínio próprio. Acrescente em `HOSTS` e instale de novo |
 | Um botão não aparece | O endereço precisa começar com `http://` ou `https://`. O log do site diz qual foi ignorado |
 | "Sem leitura" na temperatura | O servidor não informa esse sensor, o que é comum em máquinas virtuais |
 

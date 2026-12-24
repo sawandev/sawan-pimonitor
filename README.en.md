@@ -69,6 +69,7 @@ They live in `~/pimonitor/config/config.env`. Run the installer again after chan
 |---|---|---|
 | `PORTA` | first free from 8096 | Dashboard port |
 | `ESCUTAR` | `0.0.0.0` | `0.0.0.0` listens on the network; `127.0.0.1` on the server only |
+| `HOSTS` | empty | Your own domains used to open the dashboard, comma-separated. IPs, `.local`, `.lan`, `.home`, `.internal` and `.ts.net` already work |
 | `NOME` | hostname | Title at the top |
 | `IDIOMA` | the browser's | `pt` or `en` |
 | `TEMP_ATENCAO` and `TEMP_GRAVE` | `70` and `80` | Warning and critical limits in °C, meant for the Raspberry Pi 5. On a PC, check your processor's limit |
@@ -76,6 +77,10 @@ They live in `~/pimonitor/config/config.env`. Run the installer again after chan
 ## Security
 
 **The dashboard has no login.** Anyone who can reach the port sees the numbers, the container names and your buttons, but cannot change anything. Use it on your home network or through a VPN. **Do not expose it to the internet** without an authenticating proxy in front.
+
+**Firewall:** ports published by Docker usually bypass `ufw`. On a server with a public IP, use `ESCUTAR=127.0.0.1` or the VPN address.
+
+**Other websites:** the dashboard only answers to IPs, local network names or domains listed in `HOSTS`, so a malicious site opened by someone on the network cannot read the information.
 
 How it is built:
 
@@ -90,6 +95,7 @@ Found a security flaw? Use **Security > Report a vulnerability** in this reposit
 |---|---|
 | "Readings stopped" | `journalctl -u pimonitor-coletor -n 50` |
 | The page does not open | `docker logs --tail 50 pimonitor-web` |
+| `endereco_nao_permitido` | You used your own domain. Add it to `HOSTS` and install again |
 | A button is missing | The address must start with `http://` or `https://`. The site log says which one was skipped |
 | "No reading" for temperature | The server does not report that sensor, which is common on virtual machines |
 
