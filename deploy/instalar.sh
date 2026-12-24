@@ -60,7 +60,7 @@ subir() {
   docker rm -f "$WEB" >/dev/null 2>&1 || true
   docker run -d --name "$WEB" --restart unless-stopped \
     -p "$ESCUTAR:$PORTA:8000" -v /run/pimonitor:/dados:ro -v "$CONFIG:/config:ro" \
-    -e "IDIOMA=$(valor IDIOMA)" \
+    -e "IDIOMA=$(valor IDIOMA)" -e "HOSTS=$(valor HOSTS)" \
     --security-opt no-new-privileges:true --read-only --tmpfs /tmp --cap-drop ALL \
     --memory 128m --pids-limit 50 \
     --log-opt max-size=5m --log-opt max-file=2 "$1" >/dev/null

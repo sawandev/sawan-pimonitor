@@ -28,10 +28,10 @@ def pi(tmp_path, monkeypatch):
         "proc/meminfo": "MemTotal: 8000 kB\nMemFree: 100 kB\nMemAvailable: 4000 kB\nSwapTotal: 500 kB\nSwapFree: 100 kB\n",
         "proc/mounts": "/dev/root / ext4 rw 0 0\n/dev/root /outra ext4 rw 0 0\n/dev/mmcblk0p1 /boot/firmware vfat rw 0 0\ntmpfs /run tmpfs rw 0 0\n",
         "proc/net/dev": "x\ny\n eth0: 1000 0 0 0 0 0 0 0 500 0\n docker0: 9999999 0 0 0 0 0 0 0 9999999 0\n",
-        "proc/uptime": "1037000.5 1\n", "proc/loadavg": "0.47 0.46 0.35 1/1 1\n",
+        "proc/uptime": "500000.5 1\n", "proc/loadavg": "0.30 0.20 0.10 1/1 1\n",
         "sys/class/net/eth0/device": "", "sys/class/thermal/thermal_zone0/type": "acpitz\n", "sys/class/thermal/thermal_zone0/temp": "20000\n",
-        "sys/class/thermal/thermal_zone1/type": "cpu-thermal\n", "sys/class/thermal/thermal_zone1/temp": "49900\n",
-        "sys/class/hwmon/hwmon2/name": "pwmfan\n", "sys/class/hwmon/hwmon2/fan1_input": "4220\n",
+        "sys/class/thermal/thermal_zone1/type": "cpu-thermal\n", "sys/class/thermal/thermal_zone1/temp": "45500\n",
+        "sys/class/hwmon/hwmon2/name": "pwmfan\n", "sys/class/hwmon/hwmon2/fan1_input": "3000\n",
         "sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq": "2400000\n",
         cg % A + "cpu.stat": "usage_usec 1000\nuser_usec 1\n", cg % A + "memory.current": "3000000\n",
         cg % A + "memory.stat": "anon 1\ninactive_file 1000000\n",
@@ -72,7 +72,7 @@ def test_leitura_completa(pi):
     assert e["cpu"]["pct"] == 25 and e["cpu"]["nucleos"] == [50, 0] and e["cpu"]["ghz"] == 2.4
     assert e["memoria"]["pct"] == 50 and e["memoria"]["swap_usada"] == 400 * 1024
     assert [d["ponto"] for d in e["discos"]] == ["/"]
-    assert e["temperatura"] == 49.9 and e["cooler_rpm"] == 4220 and e["ligado_ha"] == 1037000
+    assert e["temperatura"] == 45.5 and e["cooler_rpm"] == 3000 and e["ligado_ha"] == 500000
     web = next(x for x in e["containers"] if x["nome"] == "web")
     assert web["memoria"] == 2000000 and web["situacao"] == "rodando"
     assert {(a["codigo"], a["alvo"]) for a in e["avisos"]} == {("reiniciando", "caindo"), ("com_erro", "doente")}
@@ -167,8 +167,8 @@ def test_botoes(site):
         {"nome": "Arquivos", "icone": "nuvem", "porta": 8080, "caminho": "/x/"},
         {"nome": "Site", "icone": "meu.svg", "url": "https://example.com/"},
         {"nome": "Ruim", "url": "javascript:alert(1)"}, {"nome": "<b>Sem endereço</b>"}, "lixo"]))
-    t = w.get("/", headers={"Host": "servidor.exemplo:8096"}).text
-    assert 'href="http://servidor.exemplo:8080/x/"' in t and 'href="https://example.com/"' in t
+    t = w.get("/", headers={"Host": "servidor.local:8096"}).text
+    assert 'href="http://servidor.local:8080/x/"' in t and 'href="https://example.com/"' in t
     assert 'src="/static/icones/nuvem.svg?' in t and 'src="/icones/meu.svg?' in t
     assert "javascript:" not in t and "<b>" not in t
 
@@ -199,3 +199,20 @@ def test_exemplo_valido():
     icones = {p.stem for p in (BASE / "app/static/icones").glob("*.svg")}
     for s in json.loads((BASE / "exemplos/servicos.json").read_text()):
         assert s["icone"] in icones
+
+
+@pytest.mark.parametrize("host,passa", [
+    ("192.0.2.10:8096", True), ("[2001:db8::1]:8096", True), ("localhost:8096", True), ("raspberrypi", True), ("servidor.local:8096", True),
+    ("pi.exemplo.ts.net:8096", True), ("site-malicioso.example", False), ("192.0.2.10.site.example:8096", False), ("local.example", False), ('"><script>', False), ("", False)])
+def test_so_aceita_endereco_da_rede(tmp_path, monkeypatch, host, passa):
+    monkeypatch.setattr(servidor, "DADOS", tmp_path)
+    (tmp_path / "estado.json").write_text(json.dumps({"em": time.time()}))
+    r = servidor.app.test_client().get("/api/estado", headers={"Host": host})
+    assert r.status_code == (200 if passa else 403)
+    assert r.headers["Cross-Origin-Resource-Policy"] == "same-origin"
+
+
+def test_host_liberado_na_configuracao(monkeypatch):
+    assert not servidor.host_permitido("painel.example.com")
+    monkeypatch.setattr(servidor, "HOSTS", {"painel.example.com"})
+    assert servidor.host_permitido("painel.example.com:443") and not servidor.host_permitido("outro.example.com")

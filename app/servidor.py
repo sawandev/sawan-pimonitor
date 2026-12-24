@@ -1,4 +1,5 @@
 """Sawan - PiMonitor: só mostra o que o coletor grava. Não acessa o Docker nem altera nada."""
+import ipaddress
 import json
 import os
 import re
@@ -13,9 +14,31 @@ CONFIG = Path(os.environ.get("PIMONITOR_CONFIG", "/config"))
 IDIOMA = os.environ.get("IDIOMA", "")  # pt ou en; vazio segue o navegador
 VERSAO = (BASE.parent / "VERSION").read_text().strip()
 TEXTOS = {i: json.loads((BASE / "textos" / f"{i}.json").read_text(encoding="utf-8")) for i in ("pt", "en")}
+HOSTS = {h.strip().lower() for h in os.environ.get("HOSTS", "").split(",") if h.strip()}  # nomes extras aceitos
+NOMES_LOCAIS = (".local", ".lan", ".home", ".home.arpa", ".internal", ".ts.net")
 LIMITE_ATRASO = 15  # segundos sem leitura nova até avisar
 
 app = Flask(__name__)
+
+
+def host_permitido(host):
+    """Só IP, nome de rede local ou nome liberado. Impede que um site da internet aponte o domínio
+    dele para este servidor e leia o painel pelo navegador de quem está na rede (DNS rebinding)."""
+    nome = re.sub(r":\d+$", "", host).strip("[]").lower().rstrip(".")
+    try:
+        ipaddress.ip_address(nome)
+        return True
+    except ValueError:
+        pass
+    if not re.fullmatch(r"[a-z0-9-]+(\.[a-z0-9-]+)*", nome):
+        return False
+    return "." not in nome or nome.endswith(NOMES_LOCAIS) or nome in HOSTS
+
+
+@app.before_request
+def conferir_host():
+    if not host_permitido(request.headers.get("Host", "")):
+        return jsonify(erro="endereco_nao_permitido"), 403
 
 
 def idioma():
@@ -107,6 +130,7 @@ def cabecalhos(resposta):
         "connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
     )
     resposta.headers["X-Content-Type-Options"] = "nosniff"
+    resposta.headers["Cross-Origin-Resource-Policy"] = "same-origin"  # outro site não descobre o painel pelas imagens
     resposta.headers["Referrer-Policy"] = "no-referrer"
     resposta.headers["X-Robots-Tag"] = "noindex"
     if resposta.mimetype in ("application/json", "text/html"):
